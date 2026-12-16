@@ -13,7 +13,7 @@
     <meta name="apple-mobile-web-app-title" content="SHOOTER" />
     <title>SHOOTER</title>
     <style>html,body{color:#f4efe6;background:#100e0c;margin:0}</style>
-    <script type="module" crossorigin src="/affen-shooter/assets/main-CZol7BRZ.js"></script>
+    <script type="module" crossorigin src="/affen-shooter/assets/main-B6FhLydd.js"></script>
     <link rel="modulepreload" crossorigin href="/affen-shooter/assets/modulepreload-polyfill-P2Xu9kJm.js">
     <link rel="modulepreload" crossorigin href="/affen-shooter/assets/asset-url-BX5zNEuq.js">
     <link rel="modulepreload" crossorigin href="/affen-shooter/assets/content--1onJLT-.js">
@@ -21,7 +21,7 @@
     <link rel="modulepreload" crossorigin href="/affen-shooter/assets/design-e3RR6oU9.js">
     <link rel="modulepreload" crossorigin href="/affen-shooter/assets/pose-DQ49vBPC.js">
     <link rel="modulepreload" crossorigin href="/affen-shooter/assets/transport-Bq9416Sh.js">
-    <link rel="stylesheet" crossorigin href="/affen-shooter/assets/main-BrAfznwN.css">
+    <link rel="stylesheet" crossorigin href="/affen-shooter/assets/main-D43xm41Q.css">
   </head>
   <body>
     <canvas id="view"></canvas>
@@ -33,9 +33,22 @@
         <p class="lead" id="lead">Kühlschrank, Tresor, dann die Wanne.</p>
         <button id="play" type="button" disabled>Wird geladen</button>
         <button id="fresh" type="button" class="ghost" hidden>Von vorn</button>
-        <button id="coop-create" type="button" class="ghost" disabled>Koop-Raum erstellen</button>
+        <div class="coop-start">
+          <button id="coop-create" type="button" class="ghost" disabled>Koop-Raum erstellen</button>
+          <button id="coop-join" type="button" class="ghost" disabled>Koop beitreten</button>
+        </div>
+        <div id="coop-joinbox" class="coop-box" hidden>
+          <p class="coop-title">Code vom Host</p>
+          <input id="coop-code" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="80" autocomplete="off" enterkeyhint="go" placeholder="12345" aria-label="5-stelliger Raum-Code" />
+          <div class="coop-row">
+            <button id="coop-code-ok" type="button">Beitreten</button>
+            <button id="coop-code-cancel" type="button" class="ghost">Abbrechen</button>
+          </div>
+          <p class="coop-status" id="coop-code-err" role="alert"></p>
+        </div>
         <div id="coop-box" class="coop-box" hidden>
           <p class="coop-title" id="coop-title">Koop</p>
+          <p class="coop-bigcode" id="coop-bigcode" hidden></p>
           <input id="coop-name" type="text" maxlength="14" placeholder="Dein Name" autocomplete="nickname" />
           <input id="coop-link" type="text" readonly />
           <div class="coop-row">
