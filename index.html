@@ -13,15 +13,15 @@
     <meta name="apple-mobile-web-app-title" content="SHOOTER" />
     <title>SHOOTER</title>
     <style>html,body{color:#f4efe6;background:#100e0c;margin:0}</style>
-    <script type="module" crossorigin src="/affen-shooter/assets/main-DnZE3gsE.js"></script>
+    <script type="module" crossorigin src="/affen-shooter/assets/main-H7qDPZeH.js"></script>
     <link rel="modulepreload" crossorigin href="/affen-shooter/assets/modulepreload-polyfill-P2Xu9kJm.js">
-    <link rel="modulepreload" crossorigin href="/affen-shooter/assets/asset-url-CbBqL6vx.js">
-    <link rel="modulepreload" crossorigin href="/affen-shooter/assets/content-C6M0wKkO.js">
-    <link rel="modulepreload" crossorigin href="/affen-shooter/assets/binds-CzbcaAOx.js">
-    <link rel="modulepreload" crossorigin href="/affen-shooter/assets/design-D0ITg_go.js">
-    <link rel="modulepreload" crossorigin href="/affen-shooter/assets/pose-MldqJ9F2.js">
+    <link rel="modulepreload" crossorigin href="/affen-shooter/assets/asset-url-BuKM75y4.js">
+    <link rel="modulepreload" crossorigin href="/affen-shooter/assets/content-Dqen0DfS.js">
+    <link rel="modulepreload" crossorigin href="/affen-shooter/assets/binds-C_MROLuX.js">
+    <link rel="modulepreload" crossorigin href="/affen-shooter/assets/design-D4ENdsg-.js">
+    <link rel="modulepreload" crossorigin href="/affen-shooter/assets/pose-Bwt5RXHh.js">
     <link rel="modulepreload" crossorigin href="/affen-shooter/assets/transport-Bq9416Sh.js">
-    <link rel="stylesheet" crossorigin href="/affen-shooter/assets/main-Cq6ELjoP.css">
+    <link rel="stylesheet" crossorigin href="/affen-shooter/assets/main-kxfAy72J.css">
   </head>
   <body>
     <canvas id="view"></canvas>
@@ -137,6 +137,7 @@
         <span>Bananen <b id="coins">0</b></span>
         <span>Edelsteine <b id="gems">0</b></span>
       </div>
+      <div id="heal-hint" class="heal-hint" hidden>H · Banane essen (+25 HP)</div>
       <div id="frame-ms" class="frame-ms" aria-hidden="true">— ms</div>
       <div id="perf-break" class="perf-break" aria-hidden="true"></div>
       <p id="tip" hidden>Kühlschrank</p>
@@ -153,7 +154,7 @@
           <span class="reload-track" aria-hidden="true"><i id="reload-bar"></i></span>
         </div>
       </div>
-      <p class="hint">WASD · Maus · Feststelltaste Sprint · Shift Ducken halten · C Ducken Toggle · X Rutschen · Sprint+X Slide · Strg Kriechen (liegend) · E Aufheben · R Nachladen</p>
+      <p class="hint">WASD · Maus · Feststelltaste Sprint · Shift Ducken halten · C Ducken Toggle · X Rutschen · Sprint+X Slide · Strg Kriechen (liegend) · E Aufheben · R Nachladen · H Heilen</p>
     </div>
 
     <div id="rounds" hidden></div>
@@ -161,6 +162,7 @@
     <div id="coop-note" hidden></div>
     <div id="banner" hidden></div>
     <div id="hurt"></div>
+    <div id="heal-flash"></div>
     <div id="hurt-dir" hidden><span></span></div>
 
     <div id="prompt" hidden></div>
@@ -188,7 +190,8 @@
       </div>
       <div class="touch-buttons">
         <button type="button" class="tb tb-fire" data-act="fire-left" aria-label="Schießen"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="7"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/></svg></button>
-        <button type="button" class="tb tb-punch" data-act="fire-right" aria-label="Schlagen"><span class="tb-emoji">👊</span></button>
+        <button type="button" class="tb tb-punch" data-act="fire-right" aria-label="Fäuste / Schlagen"><span class="tb-emoji">👊</span></button>
+        <button type="button" class="tb tb-heal" data-act="heal" aria-label="Banane essen (+25 HP)"><span class="tb-emoji">🍌</span><small class="tb-sub">+HP</small></button>
         <button type="button" class="tb tb-use" data-act="use" aria-label="Aufheben"><span class="tb-emoji">✋</span></button>
         <button type="button" class="tb tb-jump" data-act="jump" aria-label="Springen"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
         <button type="button" class="tb tb-crouch" data-act="crouch" aria-label="Ducken"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/><path d="M6 4l6 6 6-6" opacity="0.5"/></svg></button>
