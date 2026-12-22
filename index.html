@@ -13,7 +13,7 @@
     <meta name="apple-mobile-web-app-title" content="SHOOTER" />
     <title>SHOOTER</title>
     <style>html,body{color:#f4efe6;background:#100e0c;margin:0}</style>
-    <script type="module" crossorigin src="/affen-shooter/assets/main-rA8c9EGe.js"></script>
+    <script type="module" crossorigin src="/affen-shooter/assets/main-Dn17GkNB.js"></script>
     <link rel="modulepreload" crossorigin href="/affen-shooter/assets/modulepreload-polyfill-P2Xu9kJm.js">
     <link rel="modulepreload" crossorigin href="/affen-shooter/assets/asset-url-BXMH7lVF.js">
     <link rel="modulepreload" crossorigin href="/affen-shooter/assets/content-CclGgeeg.js">
@@ -21,7 +21,7 @@
     <link rel="modulepreload" crossorigin href="/affen-shooter/assets/design-2bXGEn3c.js">
     <link rel="modulepreload" crossorigin href="/affen-shooter/assets/pose-BW6j9Kzx.js">
     <link rel="modulepreload" crossorigin href="/affen-shooter/assets/transport-Bq9416Sh.js">
-    <link rel="stylesheet" crossorigin href="/affen-shooter/assets/main-q1ekhUJR.css">
+    <link rel="stylesheet" crossorigin href="/affen-shooter/assets/main-C0RHE5rp.css">
   </head>
   <body>
     <canvas id="view"></canvas>
@@ -196,7 +196,7 @@
           <span class="reload-track" aria-hidden="true"><i id="reload-bar"></i></span>
         </div>
       </div>
-      <p class="hint">WASD · Maus · Feststelltaste Sprint · Shift Ducken halten · C Ducken Toggle · X Rutschen · Sprint+X Slide · Strg Kriechen (liegend) · E Aufheben · R Nachladen · H Heilen · I Inventar · F Taschenlampe</p>
+      <p class="hint">WASD · Maus · Feststelltaste Sprint · Shift Ducken · C Toggle · X Rutschen · E Aufheben · R Nachladen · H Heilen · I Inventar · F Lampe · Fäuste (3): LMB Kombo / Halten &amp; Q Stark · V Tritt · RMB Block · Luft+LMB Sprungangriff</p>
     </div>
 
     <div id="rounds" hidden></div>
@@ -205,6 +205,8 @@
     <div id="banner" hidden></div>
     <div id="hurt"></div>
     <div id="heal-flash"></div>
+    <div id="block-flash"></div>
+    <div id="fist-hud" class="fist-hud" hidden></div>
     <div id="hurt-dir" hidden><span></span></div>
 
     <div id="prompt" hidden></div>
@@ -233,6 +235,8 @@
       <div class="touch-buttons">
         <button type="button" class="tb tb-fire" data-act="fire-left" aria-label="Schießen"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="7"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/></svg></button>
         <button type="button" class="tb tb-punch" data-act="fire-right" aria-label="Fäuste / Schlagen"><span class="tb-emoji">👊</span></button>
+        <button type="button" class="tb tb-block" data-act="block" hidden aria-label="Blocken (halten)"><span class="tb-emoji">🛡️</span></button>
+        <button type="button" class="tb tb-kick" data-act="kick" hidden aria-label="Tritt"><span class="tb-emoji">🦵</span></button>
         <button type="button" class="tb tb-inv" data-act="inventory" hidden aria-label="Inventar öffnen"><span class="tb-emoji">🎒</span><small class="tb-sub">Inv</small></button>
         <button type="button" class="tb tb-flash" data-act="flashlight" hidden aria-label="Taschenlampe ein/aus"><span class="tb-emoji">🔦</span><small class="tb-sub" id="tb-flash-sub">Aus</small></button>
         <button type="button" class="tb tb-heal" data-act="heal" aria-label="Heilen"><span class="tb-emoji" id="tb-heal-icon">🍌</span><small class="tb-sub" id="tb-heal-count">×0</small></button>
